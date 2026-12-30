@@ -1,0 +1,17 @@
+{
+  "id": "anexos",
+  "api": 3,
+  "rotulo": "Anexos na conversa",
+  "descricao": "Anexe imagens, PDFs e qualquer arquivo à conversa, pelo clipe ao lado do Novo ou arrastando para a caixa: o bot lê cada arquivo antes de responder.",
+  "versao": "0.1.0",
+  "adicional": {
+    "addon": "meu-bot-anexos",
+    "icone": "paperclip",
+    "area": "Conversa",
+    "genero": "o",
+    "falta": "Instale nesta máquina: o módulo já sai ligado, e o clipe aparece ao lado do Novo.",
+    "ligado": "Nesta máquina, o clipe está ao lado do Novo e arrastar um arquivo para a caixa vira anexo.",
+    "desligado": "Ligue o módulo para o clipe aparecer ao lado do Novo.",
+    "venda": "Sem o adicional, a conversa leva só texto. Com ele, você anexa imagens, PDFs e outros arquivos pelo clipe ou arrastando para a caixa, e o bot lê cada um antes de responder."
+  }
+}

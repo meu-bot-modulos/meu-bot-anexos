@@ -1,0 +1,53 @@
+{
+  "produto": "meu-bot-anexos",
+  "modulos": [
+    {
+      "id": "anexos",
+      "rotulo": "Anexos na conversa",
+      "descricao": "Anexe imagens, PDFs e qualquer arquivo à conversa, pelo clipe ao lado do Novo ou arrastando para a caixa de escrever: o bot lê cada arquivo antes de responder. Vendido à parte no Marketplace.",
+      "versao": "0.1.0",
+      "pasta": "modulo",
+      "instalar": "instalar.sh",
+      "desinstalar": "desinstalar.sh",
+      "categoria": "Conversa",
+      "guia": {
+        "paraQue": "Mandar arquivos junto com a mensagem: imagens, PDFs, planilhas, o que for. Você escolhe pelo clipe ao lado do Novo, ou arrasta para a caixa de escrever, e o bot lê cada arquivo antes de responder. É vendido à parte no Marketplace; o teste grátis do Pro já o inclui.",
+        "cuidados": [
+          "Até 10 arquivos por mensagem, cada um com até 30 MB. O que passa disso fica de fora, e o app avisa na conversa.",
+          "Pasta não vai como anexo: anexe os arquivos dela, ou escreva o caminho da pasta na mensagem.",
+          "Com o bot em outra máquina, o app copia cada arquivo para uma pasta de passagem lá e apaga as cópias com mais de 7 dias.",
+          "Os arquivos que esperam a próxima mensagem ficam na janela do app: fechar a conversa ou o app os tira da caixa. Os arquivos continuam no seu computador.",
+          "Vale nas conversas desta máquina. Para anexar nas conversas de outra máquina, instale o módulo nela também.",
+          "Sem os Anexos na conversa na sua conta, o módulo liga, mas o clipe não aparece."
+        ],
+        "texto": [
+          "Assine os Anexos na conversa no Marketplace (no teste grátis do Pro eles já vêm) e instale o módulo. Instalar já o liga.",
+          "Com ele ligado, o clipe aparece ao lado do Novo. Clique nele e escolha os arquivos, ou arraste-os para a caixa de escrever.",
+          "Cada arquivo vira uma etiqueta acima da caixa, com o nome e o tamanho. O ✕ da etiqueta tira o arquivo antes de a mensagem sair.",
+          "Mande a mensagem, com ou sem texto: os nomes dos arquivos aparecem na sua bolha, e o bot lê cada um.",
+          "Enquanto o bot responde, a mensagem com arquivos não sai: mande quando a resposta terminar.",
+          "Desligar ou remover o módulo tira o clipe, e os arquivos que esperavam saem da caixa."
+        ]
+      },
+      "passos": [
+        {
+          "id": "ligar",
+          "titulo": "Ligue o módulo",
+          "texto": "Instalar já liga; se você o desligou, ligue de novo aqui. Nada fica rodando na máquina: quem anexa é a janela do app, e o módulo ligado é o que diz ao app para mostrar o clipe nas conversas desta máquina.",
+          "conclui": "ligado"
+        },
+        {
+          "id": "anexar",
+          "titulo": "Anexe um arquivo",
+          "texto": "Abra uma conversa, clique no clipe ao lado do Novo (ou arraste um arquivo para a caixa de escrever) e mande a mensagem. O nome do arquivo aparece na sua bolha.",
+          "conclui": "manual",
+          "botao": "Já anexei"
+        }
+      ],
+      "requisitos": [
+        "Os Anexos na conversa na sua conta, assinados no Marketplace (o teste grátis do Pro já os inclui)",
+        "O meu-bot com o botão Instalar no cartão Anexos na conversa, em Módulos › Adicionais: sem ele, atualize o app"
+      ]
+    }
+  ]
+}

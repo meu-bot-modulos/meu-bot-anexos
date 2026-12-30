@@ -1,0 +1,13 @@
+/* Anexos na conversa: as etiquetas dos arquivos que vão com a próxima mensagem, acima do campo de escrever, dentro do
+   cartão dele. Uma linha só, que rola de lado: na janela estreita (iPhone Duo fechado e 360 px) muitos arquivos não
+   comem a conversa. As medidas e as cores são as do app (os tokens `--s-*`, `--r-ctl`, `--line`, `--tint-fraco`,
+   `--muted`, `--fg`, `--bad`, `--control-hover`, `--accent`), que valem no claro e no escuro. */
+.anexos-faixa { display: flex; gap: 6px; overflow-x: auto; padding: var(--s-2) var(--s-3) 0; scrollbar-width: thin; }
+.anexos-faixa[hidden] { display: none; }
+.anexos-faixa .anexo-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 220px; height: 28px; padding: 0 2px 0 8px; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--tint-fraco); font-size: 12px; }
+.anexos-faixa .anexo-icone, .anexos-faixa .anexo-tam { display: inline-flex; flex: none; color: var(--muted); }
+/* O nome é o que encolhe: o que não cabe vira reticência, e o tamanho e o ✕ continuam à vista. */
+.anexos-faixa .anexo-nome { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.anexos-faixa .anexo-chip-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; }
+.anexos-faixa .anexo-chip-x:hover { color: var(--bad); background: var(--control-hover); }
+.anexos-faixa .anexo-chip-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
