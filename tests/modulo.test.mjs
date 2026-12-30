@@ -3,7 +3,7 @@
 // (no CI, o job "Encaixa no meu-bot"); aqui fica o que é deste repositório.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -22,10 +22,13 @@ function casa(t) {
   t.after(() => rmSync(h, { recursive: true, force: true }));
   return { h, dir: join(h, ".local/share/meu-bot/modulos/anexos") };
 }
-/** Roda um script do módulo como o meu-bot roda: com `sh`, a casa em HOME e a pasta do módulo em MODULO_DIR. */
+/**
+ * Roda um script do módulo como o meu-bot roda (`bash ./instalar.sh`, de dentro da cópia da pasta do módulo), com a
+ * casa em HOME e a pasta do módulo na máquina em MODULO_DIR.
+ */
 function sh(script, c, comPasta = true) {
   const env = { PATH: process.env.PATH, HOME: c.h, ...(comPasta ? { MODULO_DIR: c.dir } : {}) };
-  const r = spawnSync("sh", [join(R, M.pasta, script)], { env, encoding: "utf8" });
+  const r = spawnSync("bash", [`./${script}`], { cwd: join(R, M.pasta), env, encoding: "utf8" });
   return { codigo: r.status, s: `${r.stdout}${r.stderr}` };
 }
 const tudoEm = (d) => (existsSync(d) ? readdirSync(d, { recursive: true }).map(String).sort() : []);
@@ -114,4 +117,20 @@ test("sem MODULO_DIR os scripts param com a frase, sem mexer em nada", (t) => {
     assert.match(r.s, /rode pelo meu-bot \(página Módulos\): falta MODULO_DIR/, s);
     assert.deepEqual(tudoEm(c.h), [], s);
   }
+});
+
+test("instalar: se a pasta do módulo não dá para preparar, para com erro e não diz que ligou", (t) => {
+  // O meu-bot só marca o módulo como ligado quando o instalar termina bem. Aqui o caminho da pasta passa por um arquivo.
+  const c = casa(t);
+  writeFileSync(join(c.h, ".local"), "");
+  const r = sh("instalar.sh", c);
+  assert.notEqual(r.codigo, 0, r.s);
+  assert.doesNotMatch(r.s, /=ligado/);
+  assert.deepEqual(tudoEm(c.h), [".local"], "e não deixa nada pela metade");
+});
+
+test("os scripts não gravam nada na pasta de onde rodam", (t) => {
+  const c = casa(t);
+  for (const s of SCRIPTS) assert.equal(sh(s, c).codigo, 0, s);
+  assert.deepEqual(tudoEm(join(R, M.pasta)), [...SCRIPTS].sort());
 });
