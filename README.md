@@ -1,5 +1,7 @@
 # Anexos na conversa do meu-bot
 
+[![MBP 1](https://img.shields.io/badge/MBP-1-2f6feb)](https://github.com/meu-bot-modulos/meu-bot-protocol)
+
 Um **adicional** do [meu-bot](https://github.com/diegofornalha/meu-bot): mande arquivos junto com a mensagem. Imagens,
 PDFs, planilhas, o que for: você escolhe pelo clipe ao lado do Novo, ou arrasta para a caixa de escrever, e o bot lê
 cada arquivo antes de responder.
